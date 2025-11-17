@@ -11,6 +11,15 @@ export async function sendDC(
   fid: number,
   message: string
 ): Promise<SendResult> {
+  // Validate message length (Warpcast API spec)
+  if (message.length > DC_CONFIG.MAX_MESSAGE_LENGTH) {
+    return {
+      success: false,
+      error: `Message exceeds ${DC_CONFIG.MAX_MESSAGE_LENGTH} character limit`,
+      retries: 0,
+    };
+  }
+
   const idempotencyKey = randomUUID();
   let lastError: string = "";
 
